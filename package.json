@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@ffmpeg-installer/win32-x64": "^4.1.0",
+    "ipaddr.js": "^2.5.0"
+  },
+  "name": "ritim",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,131 @@
+﻿<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ritim · Medya dönüştürücü</title>
+<style>
+:root{--ink:#191637;--violet:#6241E9;--deep:#4829C5;--mist:#EFEBFF;--canvas:#F8F8FF;--paper:#FFFFFF;--muted:#65637E;--line:#DEDCED;--error:#AE244C}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);background:radial-gradient(ellipse at 50% 58%,var(--mist),transparent 72%),var(--canvas);font:16px 'Segoe UI',sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 5vw}
+b,button,a,article{display:flex;align-items:center;gap:10px}
+b{font-size:27px;letter-spacing:-1.3px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+b svg{background:var(--violet);color:var(--paper);width:39px;height:39px;border-radius:13px;padding:7px}
+button,a{justify-content:center;cursor:pointer;font:600 15px 'Segoe UI',sans-serif;color:inherit;background:transparent;border:0;text-decoration:none;transition:.2s}
+header button,#again{font-size:14px;gap:7px}header button svg{width:18px}
+button:hover,#again{color:var(--deep)}
+main{width:min(590px,92%);margin:auto;text-align:center;padding:24px 0;position:relative}
+h1{font-size:clamp(33px,7.7vw,59px);line-height:1.12;letter-spacing:-.06em;margin:0}
+em{font-style:normal;color:var(--violet)}
+p,small,aside,footer{color:var(--muted)}
+p{margin:12px 0 28px;font-size:17px}
+form,dialog{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:28px;text-align:left;box-shadow:0 20px 55px color-mix(in srgb,var(--deep) 10%,transparent)}
+label,legend{display:block;font-size:14px;font-weight:600;padding:0;margin-bottom:9px}
+article,.format{border:1px solid var(--line);border-radius:14px}
+article{padding:8px 9px 8px 15px;color:var(--muted)}
+input{min-width:0;width:100%;border:none;outline:none;font:16px 'Segoe UI',sans-serif;color:var(--ink)}
+article:focus-within,.format:hover{border-color:var(--violet)}
+#paste{background:var(--mist);color:var(--deep);font-size:14px;border-radius:9px;padding:10px 14px}
+fieldset{display:flex;gap:14px;padding:0;margin:21px 0;border:none;min-width:0}
+.format{flex:1;padding:15px;gap:12px;justify-content:flex-start;font-size:18px;text-align:left}
+.format svg{width:26px;height:26px}
+small{display:block;font-weight:400;font-size:13px}
+.format:after{content:'';width:16px;height:16px;border:1px solid var(--line);border-radius:50%;margin-left:auto}
+[aria-pressed=true]{color:var(--deep);border-color:var(--violet);background:var(--mist);box-shadow:inset 0 0 0 .5px var(--violet)}
+[aria-pressed=true]:after{background:var(--violet);box-shadow:inset 0 0 0 4px var(--paper);border-color:var(--violet)}
+.primary,a{width:100%;min-height:54px;font-size:17px;background:var(--violet);border-radius:14px;color:var(--paper);box-shadow:0 6px 16px color-mix(in srgb,var(--violet) 21%,transparent)}
+.primary:hover,a:hover{color:var(--paper);background:var(--deep)}
+[hidden],#msg:empty{display:none}
+#msg{color:var(--error);font-size:14px;margin-top:14px}
+#progress{min-height:54px;padding:4px 0;color:var(--deep);font-weight:600;font-size:14px}
+#progress div{display:flex;justify-content:space-between}
+progress{appearance:none;border:0;display:block;width:100%;height:11px;margin-top:12px;border-radius:16px;overflow:hidden;background:var(--mist);accent-color:var(--violet)}
+progress::-webkit-progress-bar{background:var(--mist)}
+progress::-webkit-progress-value{background:var(--violet);border-radius:16px;transition:width .2s linear}
+progress::-moz-progress-bar{background:var(--violet)}
+#again{margin:14px auto 0}
+aside{margin-top:20px;font-size:14px}
+footer{font-size:13px;gap:12px}
+dialog{color:inherit;max-width:min(460px,90vw);line-height:1.55}dialog::backdrop{background:color-mix(in srgb,var(--ink) 40%,transparent)}h2{margin:0}ol{padding-left:20px}li{margin-bottom:10px}
+#wave{position:absolute;top:50%;transform:translateY(-29%);width:100%;height:400px;z-index:-1;color:var(--violet);opacity:.23;stroke-width:1.25}
+@media(max-height:750px){header,footer{padding-block:16px}main{padding:12px 0}p{margin-bottom:20px}aside{margin-top:15px}}
+@media(max-width:540px){form{padding:18px}.format{padding:12px 9px;gap:7px}.format svg{width:20px}fieldset{gap:9px}article{padding:7px;gap:6px}#paste{padding:9px}p{font-size:15px}aside,footer{font-size:12px}footer{flex-direction:column;gap:4px;text-align:center}header button{font-size:13px}#wave{opacity:.14}}
+@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+</style>
+<svg id="wave" aria-hidden="true" viewBox="0 0 1000 400" preserveAspectRatio="none"><path d="M-20 145 C150 -180 240 520 500 195 S815 -100 1020 315"/><path d="M-20 150 C150 -164 240 510 500 195 S815 -86 1020 310"/><path d="M-20 155 C150 -148 240 500 500 195 S815 -72 1020 305"/><path d="M-20 160 C150 -132 240 490 500 195 S815 -58 1020 300"/><path d="M-20 165 C150 -116 240 480 500 195 S815 -44 1020 295"/><path d="M-20 170 C150 -100 240 470 500 195 S815 -30 1020 290"/><path d="M-20 175 C150 -84 240 460 500 195 S815 -16 1020 285"/><path d="M-20 180 C150 -68 240 450 500 195 S815 -2 1020 280"/><path d="M-20 185 C150 -52 240 440 500 195 S815 12 1020 275"/><path d="M-20 190 C150 -36 240 430 500 195 S815 26 1020 270"/><path d="M-20 195 C150 -20 240 420 500 195 S815 40 1020 265"/><path d="M-20 200 C150 -4 240 410 500 195 S815 54 1020 260"/><path d="M-20 205 C150 12 240 400 500 195 S815 68 1020 255"/><path d="M-20 210 C150 28 240 390 500 195 S815 82 1020 250"/><path d="M-20 215 C150 44 240 380 500 195 S815 96 1020 245"/><path d="M-20 220 C150 60 240 370 500 195 S815 110 1020 240"/><path d="M-20 225 C150 76 240 360 500 195 S815 124 1020 235"/><path d="M-20 230 C150 92 240 350 500 195 S815 138 1020 230"/><path d="M-20 235 C150 108 240 340 500 195 S815 152 1020 225"/><path d="M-20 240 C150 124 240 330 500 195 S815 166 1020 220"/><path d="M-20 245 C150 140 240 320 500 195 S815 180 1020 215"/><path d="M-20 250 C150 156 240 310 500 195 S815 194 1020 210"/><path d="M-20 255 C150 172 240 300 500 195 S815 208 1020 205"/><path d="M-20 260 C150 188 240 290 500 195 S815 222 1020 200"/><path d="M-20 265 C150 204 240 280 500 195 S815 236 1020 195"/><path d="M-20 270 C150 220 240 270 500 195 S815 250 1020 190"/><path d="M-20 275 C150 236 240 260 500 195 S815 264 1020 185"/><path d="M-20 280 C150 252 240 250 500 195 S815 278 1020 180"/></svg>
+<header><b><svg viewBox="0 0 24 24"><path stroke-width="2.7" d="M3 10v4m4.5-9v14M12 2v20m4.5-15v10M21 10v4"/></svg>Ritim</b>
+<button onclick="document.querySelector('dialog').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"/></svg>Nasıl çalışır?</button></header>
+<main><h1>Bağlantını <em>dönüştür.</em></h1><p>Linki yapıştır, formatı seç ve dosyanı indir.</p>
+<form><label for="url">YouTube veya medya bağlantısı</label><article>
+<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2" transform="translate(1 1) scale(.92)"/></svg>
+<input type="url" id="url" placeholder="https://www.youtube.com/watch?v=…" required maxlength="2000"><button id="paste" type="button">Yapıştır</button></article>
+<fieldset><legend>Çıktı formatı</legend>
+<button class="format" type="button" aria-pressed="true" value="mp3"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></svg><span>MP3<small>Ses</small></span></button>
+<button class="format" type="button" aria-pressed="false" value="mp4"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z"/></svg><span>MP4<small>Video</small></span></button>
+</fieldset>
+<button class="primary" id="go"><span>Dönüştür</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<section id="progress" hidden><div><span id="stage" role="status">Hazırlanıyor…</span><span id="percent"></span></div><progress aria-labelledby="stage" max="100" value="0"></progress></section><div role="status" id="msg"></div><a hidden id="save"></a><button type="button" hidden id="again">Yeni bağlantı dönüştür</button></form>
+<aside>YouTube, Shorts ve medya dosyaları · En fazla 100 MB</aside></main>
+<footer><span>© 2026 Ritim</span><span>Yalnızca kullanım iznin olan içerikleri dönüştür.</span></footer>
+<dialog><h2>Nasıl çalışır?</h2><ol><li>Herkese açık bir YouTube videosunun, Shorts videosunun veya medya dosyasının bağlantısını yapıştır. Oynatma listeleri ve canlı yayınlar desteklenmiyor.</li><li>Ses için MP3, video için MP4 seç. MP3 için kaynakta ses, MP4 için görüntü olmalı.</li><li>Dönüştür düğmesine bas. Dosyan hazır olduğunda indirme düğmesi görünecek.</li></ol><button class="primary" onclick="this.closest('dialog').close()">Tamam</button></dialog>
+<script>
+const $=s=>document.querySelector(s),form=$('form'),url=$('#url'),msg=$('#msg'),save=$('#save'),go=$('#go')
+let format='mp3'
+const panel=$('#progress'),bar=$('progress'),again=$('#again')
+again.onclick=()=>{clearResult();url.value='';url.focus()}
+function clearResult(){go.hidden=false;again.hidden=true;msg.textContent='';if(!save.hidden)URL.revokeObjectURL(save.href);save.hidden=true}
+function clean(text){
+ const match=text.match(/https?:\/\/[^\s]+/i)
+ return match?match[0]:text.trim().replace(/^(?=(?:(?:www|music|m)\.)?(?:youtube\.com|youtu\.be)\/)/i,'https://')
+}
+url.oninput=()=>{clearResult();if(/^.+https?:\/\//i.test(url.value))url.value=clean(url.value)}
+url.onpaste=e=>{const text=e.clipboardData.getData('text');if(text){e.preventDefault();clearResult();url.value=clean(text)}}
+$('#paste').onclick=async()=>{clearResult();try{url.value=clean(await navigator.clipboard.readText())}catch{msg.textContent='Bağlantıyı alana elle yapıştırabilirsin.'}url.focus()}
+for(const btn of document.querySelectorAll('.format'))btn.onclick=()=>{clearResult();format=btn.value;for(const b of document.querySelectorAll('.format'))b.setAttribute('aria-pressed',b===btn)}
+form.onsubmit=async e=>{
+e.preventDefault();clearResult()
+if(!/^https?:\/\//i.test(url.value)){msg.textContent='HTTP veya HTTPS bağlantısı gir.';return}
+for(const el of form.elements)el.disabled=true
+
+go.hidden=true
+bar.value=0
+panel.hidden=false
+const start=performance.now()
+function setProgress(value,label){
+ bar.value=value
+ $('#percent').textContent='%'+Math.floor(value)
+ if($('#stage').textContent!==label)$('#stage').textContent=label
+}
+function tick(){
+ const seconds=(performance.now()-start)/1000
+ setProgress(3+86*(1-Math.exp(-seconds/(format==='mp3'?10:7))),'Hazırlanıyor · Tahmini ilerleme')
+}
+tick()
+const timer=setInterval(tick,220)
+try{
+ const r=await fetch('/convert',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.value,format})})
+ clearInterval(timer)
+ if(!r.ok){msg.textContent=await r.text()||'Bağlantıyı kontrol et.';return}
+ const total=Number(r.headers.get('Content-Length'))
+ const reader=r.body.getReader(),parts=[]
+ let size=0
+ while(true){
+  const {done,value}=await reader.read()
+  if(done)break
+  size+=value.length
+  parts.push(value)
+  setProgress(total?Math.min(99,90+9*size/total):90,'Dosya alınıyor…')
+ }
+ if(!size||(total&&size!==total))throw Error()
+ const blob=new Blob(parts,{type:r.headers.get('Content-Type')})
+ save.href=URL.createObjectURL(blob)
+ save.download='ritim.'+format
+ save.textContent=format.toUpperCase()+' indir · '+(size/1000000).toLocaleString('tr-TR',{maximumFractionDigits:2})+' MB'
+ setProgress(100,'Dosyan hazır')
+ await new Promise(resolve=>setTimeout(resolve,420))
+ again.hidden=save.hidden=false
+}catch{msg.textContent='Dosya alınamadı. Bağlantıyı kontrol edip tekrar dene.'}
+finally{
+ clearInterval(timer);panel.hidden=true;go.hidden=!save.hidden
+ for(const el of form.elements)el.disabled=false
+}
+}
+</script></html>
